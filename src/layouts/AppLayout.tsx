@@ -64,12 +64,17 @@ export default function AppLayout() {
     }
   }, [volume]);
 
-  const handleSeek = (value: number[]) => {
-    const newTime = value[0];
+  const handleSeek = (value: number | readonly number[]) => {
+    const newTime = typeof value === "number" ? value : value[0];
     if (audioRef.current) {
       audioRef.current.currentTime = newTime;
     }
     setCurrentTime(newTime);
+  };
+
+  const handleVolumeChange = (value: number | readonly number[]) => {
+    const newVolume = typeof value === "number" ? value : value[0];
+    setVolume(newVolume);
   };
 
   return (
@@ -182,7 +187,7 @@ export default function AppLayout() {
             value={[volume]}
             max={100}
             step={1}
-            onValueChange={(val) => setVolume(val[0])}
+            onValueChange={handleVolumeChange}
             className="w-24"
           />
         </div>
